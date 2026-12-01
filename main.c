@@ -19,11 +19,11 @@ inline void watchdogKick(void) {
 }
 
 void main_setup(void) {
-  watchdogInit();
   I2C_begin();
   atm_setup();
   AHT_setup();
   LCD_Setup(atm_min_calib_value(), atm_max_calib_value());
+  watchdogInit();
 }
 
 static unsigned long last_atm_update = 0;
